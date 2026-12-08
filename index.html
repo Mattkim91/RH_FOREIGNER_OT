@@ -132,6 +132,7 @@ body{font-size:calc(16px * var(--font-size-scale));}
 .mic-wrap{display:flex;flex-direction:column;align-items:stretch;padding:6px 0 0;}
 .mic-btn{width:100%;height:48px;border-radius:14px;border:none;background:var(--primary);color:#fff;font-size:17px;font-weight:800;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;box-shadow:0 4px 14px rgba(14,110,92,.25);position:relative;}
 .mic-btn .mic-ico{font-size:22px;line-height:1;}
+.icon-btn:disabled{opacity:.45;cursor:default;}
 .mic-btn:disabled{background:#B9C5C1;box-shadow:none;cursor:not-allowed;filter:none;}
 .mic-btn.listening{background:var(--danger);animation:micpulse 1.2s infinite;}
 @keyframes micpulse{0%{box-shadow:0 0 0 0 rgba(193,68,60,.45)}70%{box-shadow:0 0 0 8px rgba(193,68,60,0)}100%{box-shadow:0 0 0 0 rgba(193,68,60,0)}}
@@ -263,7 +264,7 @@ button:focus-visible, .lang-card:focus-visible, .cat-card:focus-visible,
     <div class="topbar" style="padding-left:2px;padding-right:2px;">
       <div>
         <h1>🌿 재활치료실 연수자 가이드</h1>
-        <div class="sub" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">Rehabilitation Center Visitor Guide <span class="ver-pill" id="appVersion">v2.3</span></div>
+        <div class="sub" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">Rehabilitation Center Visitor Guide <span class="ver-pill" id="appVersion">v2.4</span></div>
       </div>
     </div>
     <div class="section-title">지금 계신(또는 안내할) 치료실을 선택해주세요 · Select the room</div>
@@ -275,7 +276,7 @@ button:focus-visible, .lang-card:focus-visible, .cat-card:focus-visible,
     <div class="topbar" style="padding-left:2px;padding-right:2px;">
       <div>
         <h1>🌿 재활치료실 연수자 가이드</h1>
-        <div class="sub" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">Rehabilitation Center Visitor Guide <span class="ver-pill">v2.3</span></div>
+        <div class="sub" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">Rehabilitation Center Visitor Guide <span class="ver-pill">v2.4</span></div>
       </div>
     </div>
     <div class="back-row" style="padding-top:0;">
@@ -387,7 +388,7 @@ button:focus-visible, .lang-card:focus-visible, .cat-card:focus-visible,
     <div class="topbar has-chip" style="padding-left:2px;">
       <div>
         <h1>⚙️ 설정</h1>
-        <div class="sub" style="display:flex;align-items:center;gap:6px;">Settings <span class="ver-pill">v2.3</span></div>
+        <div class="sub" style="display:flex;align-items:center;gap:6px;">Settings <span class="ver-pill">v2.4</span></div>
       </div>
       <div class="ctx-chips"><div class="room-badge" role="button" tabindex="0" aria-label="치료실 변경" onclick="goTo('room')"></div><div class="lang-chip flag-only" role="button" tabindex="0" aria-label="언어 변경" onclick="goTo('lang')"></div></div>
     </div>
@@ -478,7 +479,7 @@ button:focus-visible, .lang-card:focus-visible, .cat-card:focus-visible,
     <div class="release-sheet" role="dialog" aria-modal="true" aria-labelledby="updateTitle" style="max-width:380px;">
       <div style="text-align:center;margin-bottom:12px;">
         <div style="font-size:2rem;">🎉</div>
-        <div id="updateTitle" style="font-size:1.05rem;font-weight:800;color:var(--primary-dark);margin-top:4px;">v2.3 업데이트</div>
+        <div id="updateTitle" style="font-size:1.05rem;font-weight:800;color:var(--primary-dark);margin-top:4px;">v2.4 업데이트</div>
         <div style="font-size:0.82rem;color:var(--ink-soft);line-height:1.55;margin-top:6px;">앱이 업데이트되었어요.<br>주요 변경사항을 확인해보세요.</div>
       </div>
       <ul class="release-list" id="updateLatest" style="margin-bottom:16px;"></ul>
@@ -494,8 +495,12 @@ button:focus-visible, .lang-card:focus-visible, .cat-card:focus-visible,
 /* =========================================================
    1. 언어 정의 · Language definitions
    ========================================================= */
-const APP_VERSION = 'v2.3';
+const APP_VERSION = 'v2.4';
 const CHANGELOG = [
+  {version:'v2.4', date:'2026.12.08', items:[
+    '번역 서버가 8초 안에 답하지 않으면 기다리지 않고 영어 원문과 ‘다시 시도’ 버튼을 보여 줍니다. 계속 듣기 중이면 마이크도 다시 켜집니다.',
+    '주제 화면의 재생·크게 보기·복사 버튼은 번역이 끝날 때까지 흐리게 보이고, 번역이 오면 바로 눌립니다.'
+  ]},
   {version:'v2.3', date:'2026.11.28', items:[
     '통역 화면에 ‘자동 읽기’가 생겼습니다. 끄면 통역을 소리로 읽지 않고, 🔊를 눌렀을 때만 읽습니다. 모드마다 따로 기억합니다.'
   ]},
@@ -1805,6 +1810,7 @@ let quotaBlocked = false;
 let lastTrAt = 0;
 let trQueue = Promise.resolve();
 const TR_GAP_MS = 1000;
+const TR_TIMEOUT_MS = 8000;
 
 function looksLikeTrError(s){
   const u = String(s||'').toUpperCase();
@@ -1904,9 +1910,15 @@ async function fetchMyMemory(text, targetCode, sourceCode){
   if(quotaBlocked) return fallbackResult(text, sourceCode, 'quota');
   try{
     await throttleTr();
-    const res = await fetch(myMemoryUrl(text, sourceCode, targetCode));
-    let data = null;
-    try{ data = await res.json(); }catch(e){ data = null; }
+    /* 응답이 없으면 8초 뒤 포기하고 '다시 시도'를 보여 줍니다. */
+    const ctrl = (typeof AbortController==='function') ? new AbortController() : null;
+    let timer = null;
+    const timeout = new Promise((_, rej)=>{ timer = setTimeout(()=>{ if(ctrl) ctrl.abort(); rej(new Error('timeout')); }, TR_TIMEOUT_MS); });
+    let res, data = null;
+    try{
+      res = await Promise.race([fetch(myMemoryUrl(text, sourceCode, targetCode), ctrl?{signal:ctrl.signal}:undefined), timeout]);
+      try{ data = await Promise.race([res.json(), timeout]); }catch(e){ if(e && e.message==='timeout') throw e; data = null; }
+    }finally{ clearTimeout(timer); }
     const kind = classifyMyMemory(data, !!(res && res.ok));
     if(kind==='quota'){ quotaBlocked = true; return fallbackResult(text, sourceCode, 'quota'); }
     if(kind) return fallbackResult(text, sourceCode, kind);
@@ -2273,9 +2285,9 @@ async function openDetail(catId, idx){
       <p id="targetText"><span class="loading-dot"></span> <span class="loading-dot"></span> <span class="loading-dot"></span></p>
       <p class="tr-notice" id="targetNotice" hidden></p>
       <div class="card-actions">
-        <button type="button" class="icon-btn" id="playTarget" aria-label="재생">🔊 재생</button>
-        <button class="icon-btn" id="bigBtn">🔍 크게 보기</button>
-        <button class="icon-btn" id="copyBtn">📋 복사</button>
+        <button type="button" class="icon-btn" id="playTarget" aria-label="재생" disabled>🔊 재생</button>
+        <button class="icon-btn" id="bigBtn" disabled>🔍 크게 보기</button>
+        <button class="icon-btn" id="copyBtn" disabled>📋 복사</button>
         <button class="icon-btn" id="targetRetry" hidden>다시 시도</button>
       </div>
     </div>
@@ -2312,6 +2324,7 @@ async function openDetail(catId, idx){
     targetRetry.hidden = true;
   }
 
+  ['playTarget','bigBtn','copyBtn'].forEach(id=>{ document.getElementById(id).disabled = false; });
   document.getElementById('playTarget').onclick = (e)=>speak(targetText, l.tts, e.currentTarget);
   if(l.code!=='en'){
     document.getElementById('playEn').onclick = (e)=>speak(topic.en, 'en-US', e.currentTarget);
