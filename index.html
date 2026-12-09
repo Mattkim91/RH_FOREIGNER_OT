@@ -148,6 +148,23 @@ body{font-size:calc(16px * var(--font-size-scale));}
 #interpDock .interp-toggle button{padding:6px 4px;font-size:12.8px;line-height:1.25;}
 #interpDock .type-fallback input{padding:9px 12px;}
 .topbar.has-chip{padding-right:68px;}
+/* 위쪽 배너: 지금 치료실과 언어를 크게 보여 주고, 아래 본문과 구분합니다. */
+.topbar,.back-row.has-chips{position:sticky;top:0;z-index:10;margin:0 -16px 12px;padding:calc(10px + env(safe-area-inset-top)) 64px 10px 16px;min-height:58px;box-sizing:border-box;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.05);}
+.topbar.has-chip{padding-right:64px;}
+.ctx-chips{gap:8px;}
+.room-badge{height:38px;box-sizing:border-box;padding:0 15px;font-size:16px;}
+.lang-chip.flag-only{width:auto;height:38px;padding:0 13px 0 10px;border-radius:999px;gap:6px;background:#E5F3EE;border-color:#B7DDD2;}
+.lang-chip.flag-only .flag{font-size:20px;}
+.lang-chip .lang-name{font-size:15.5px;font-weight:800;color:var(--primary-dark);white-space:nowrap;}
+.back-row.has-chips{flex-wrap:nowrap;}
+.back-row.has-chips .back-btn{min-width:0;flex-shrink:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+@media (max-width:359px){
+  .lang-chip .lang-name{display:none;}
+  .lang-chip.flag-only{width:38px;padding:0;}
+  .topbar,.back-row.has-chips,.topbar.has-chip{padding-right:62px;}
+  .ctx-chips{gap:6px;}
+  .room-badge{padding:0 12px;font-size:15px;}
+}
 #screen-interp .banner{font-size:12.48px;}
 .auto-note{margin:0 0 10px;font-size:0.8rem;line-height:1.5;color:var(--ink-soft);}
 .auto-note[hidden]{display:none !important;}
@@ -317,7 +334,7 @@ button:focus-visible, .lang-card:focus-visible, .cat-card:focus-visible,
 
   <!-- ================= INTERPRETER ================= -->
   <section id="screen-interp" class="screen hidden">
-    <div class="topbar has-chip" style="padding-left:2px;">
+    <div class="topbar has-chip">
       <div>
         <h1>🎙️ 실시간 통역</h1>
         <div class="sub">Live Two-way Interpreter</div>
@@ -354,7 +371,7 @@ button:focus-visible, .lang-card:focus-visible, .cat-card:focus-visible,
 
   <!-- ================= CHECKLIST ================= -->
   <section id="screen-checklist" class="screen hidden">
-    <div class="topbar has-chip" style="padding-left:2px;">
+    <div class="topbar has-chip">
       <div>
         <h1>✅ 투어 진행 체크</h1>
         <div class="sub">Tour Progress</div>
@@ -376,7 +393,7 @@ button:focus-visible, .lang-card:focus-visible, .cat-card:focus-visible,
 
   <!-- ================= SETTINGS ================= -->
   <section id="screen-settings" class="screen hidden">
-    <div class="topbar has-chip" style="padding-left:2px;">
+    <div class="topbar has-chip">
       <div>
         <h1>⚙️ 설정</h1>
         <div class="sub" style="display:flex;align-items:center;gap:6px;">Settings <span class="ver-pill">v2.5</span></div>
@@ -489,7 +506,8 @@ button:focus-visible, .lang-card:focus-visible, .cat-card:focus-visible,
 const APP_VERSION = 'v2.5';
 const CHANGELOG = [
   {version:'v2.5', date:'2026.12.09', items:[
-    '홈 화면의 ‘환영합니다’와 치료실 설명 카드를 없앴습니다. 치료실과 언어를 고르면 바로 카테고리가 보입니다.'
+    '홈 화면의 ‘환영합니다’와 치료실 설명 카드를 없앴습니다. 치료실과 언어를 고르면 바로 카테고리가 보입니다.',
+    '화면 맨 위를 흰 배너로 바꿔 본문과 구분했습니다. 지금 치료실과 언어(국기와 이름)가 더 크게 보입니다.'
   ]},
   {version:'v2.4', date:'2026.12.08', items:[
     '번역 서버가 8초 안에 답하지 않으면 기다리지 않고 영어 원문과 ‘다시 시도’ 버튼을 보여 줍니다. 계속 듣기 중이면 마이크도 다시 켜집니다.',
@@ -2139,10 +2157,12 @@ LANGS.forEach(l=>{
   };
   langGrid.appendChild(div);
 });
+/* 위쪽 배너에 쓰는 한국어 언어 이름 */
+const LANG_KO = {en:'영어', ja:'일본어', zh:'중국어', vi:'베트남어', th:'태국어', id:'인도네시아어', tl:'필리핀어', ru:'러시아어', ne:'네팔어', ur:'우르두어', fa:'페르시아어'};
 function renderLangChips(){
   const l = langObj(state.lang);
   document.querySelectorAll('.ctx-chips .flag-only').forEach(el=>{
-    el.innerHTML = `<span class="flag">${l.flag}</span>`;
+    el.innerHTML = `<span class="flag">${l.flag}</span><span class="lang-name">${LANG_KO[l.code] || l.name}</span>`;
     el.title = l.name + ' · ' + l.native;
     el.setAttribute('aria-label', '언어 변경 · ' + l.name);
   });
