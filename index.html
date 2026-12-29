@@ -83,7 +83,7 @@ body{font-size:calc(16px * var(--font-size-scale));}
 .back-row{display:flex;align-items:center;gap:8px;padding:14px 0 4px;}
 .back-btn{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:700;font-size:0.85rem;cursor:pointer;color:var(--primary-dark);}
 .topic-item{background:var(--card);border-radius:16px;padding:14px 16px;margin-bottom:9px;display:flex;align-items:center;gap:12px;border:1px solid var(--line);cursor:pointer;}
-.topic-item .star{margin-left:auto;font-size:1.2rem;color:#C9D2CE;flex-shrink:0;}
+.topic-item .star{margin:-12px -12px -12px auto;padding:12px;font-size:1.35rem;line-height:1;color:#A9B6B0;flex-shrink:0;}
 .topic-item .star.active{color:var(--accent);}
 .topic-title{font-weight:700;font-size:0.92rem;}
 
@@ -101,22 +101,30 @@ body{font-size:calc(16px * var(--font-size-scale));}
 .content-card p{margin:0;line-height:1.65;font-size:1rem;}
 .content-card.rtl p, .content-card.rtl{direction:rtl;text-align:right;}
 .card-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+.topic-nav{display:flex;align-items:center;gap:10px;margin:0 0 10px;}
+.topic-nav button{flex-shrink:0;width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--primary-dark);font-size:24px;line-height:1;font-weight:800;font-family:inherit;cursor:pointer;}
+.topic-nav button:active{background:var(--card-alt);}
+.topic-nav button:disabled{opacity:.35;cursor:default;}
+.topic-nav .now{flex:1;min-width:0;text-align:center;}
+.topic-nav .now b{display:block;font-size:1rem;line-height:1.35;color:var(--ink);overflow-wrap:anywhere;}
+.topic-nav .now span{font-size:.75rem;font-weight:700;color:var(--ink-soft);}
 .icon-btn{border:none;background:var(--card-alt);color:var(--primary-dark);border-radius:12px;padding:9px 13px;font-size:0.85rem;font-weight:700;display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap;}
 .icon-btn[hidden]{display:none !important;}
 .icon-btn:active{background:var(--line);}
 .icon-btn.speaking{background:var(--danger);color:#fff;}
 .bubble-speak{margin-top:8px;padding:6px 10px;font-size:0.8rem;}
-#bigPlay{align-self:flex-start;margin-top:4px;}
+#bigPlay{align-self:flex-start;flex-shrink:0;margin-top:4px;margin-bottom:env(safe-area-inset-bottom);}
 .bigview.rtl #bigPlay{align-self:flex-end;}
 .loading-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink-soft);animation:pulse 1s infinite ease-in-out;}
 @keyframes pulse{0%,100%{opacity:.3}50%{opacity:1}}
 
 /* ---------- Big display overlay ---------- */
 .bigview{position:fixed;inset:0;background:#fff;z-index:100;display:flex;flex-direction:column;padding:26px 24px;}
-.bigview .close{align-self:flex-end;background:var(--card-alt);border:none;border-radius:50%;width:42px;height:42px;font-size:1.3rem;cursor:pointer;}
-.bigview .big-text{flex:1;display:flex;flex-direction:column;justify-content:center;gap:26px;}
-.bigview .big-text .line1{font-size:2rem;font-weight:800;line-height:1.4;}
-.bigview .big-text .line2{font-size:1.3rem;color:var(--ink-soft);line-height:1.5;border-top:1px solid var(--line);padding-top:20px;}
+.bigview .close{align-self:flex-end;flex-shrink:0;background:var(--card-alt);border:none;border-radius:50%;width:42px;height:42px;font-size:1.3rem;cursor:pointer;}
+/* 글이 길면 글자를 조금 줄이고(--big-fit), 그래도 넘치면 스크롤합니다. 재생 버튼은 늘 아래에 보입니다. */
+.bigview .big-text{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:26px;margin:10px 0;}
+.bigview .big-text .line1{font-size:calc(2rem * var(--big-fit,1));font-weight:800;line-height:1.4;margin-top:auto;}
+.bigview .big-text .line2{font-size:calc(1.3rem * var(--big-fit,1));color:var(--ink-soft);line-height:1.5;border-top:1px solid var(--line);padding-top:20px;margin-bottom:auto;}
 .bigview.rtl .big-text{direction:rtl;text-align:right;}
 
 /* ---------- Interpreter ---------- */
@@ -190,6 +198,10 @@ body{font-size:calc(16px * var(--font-size-scale));}
 .chk-item.done .box{background:var(--primary);}
 .chk-item .txt{font-weight:700;font-size:0.9rem;}
 .chk-item .txt.done{text-decoration:line-through;}
+.new-visitor{width:100%;margin:10px 0 0;padding:13px 16px;border-radius:14px;border:1.5px solid var(--primary);background:var(--card);color:var(--primary-dark);font-family:inherit;text-align:center;cursor:pointer;display:flex;flex-direction:column;gap:3px;}
+.new-visitor b{font-size:0.95rem;font-weight:800;}
+.new-visitor span{font-size:0.75rem;line-height:1.4;color:var(--ink-soft);word-break:keep-all;}
+.new-visitor:active{background:var(--card-alt);}
 
 /* ---------- Settings ---------- */
 .set-row{background:var(--card);border-radius:16px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;border:1px solid var(--line);}
@@ -203,8 +215,8 @@ body{font-size:calc(16px * var(--font-size-scale));}
   border:1px solid var(--line);background:var(--card);color:var(--primary-dark);font-size:1.05rem;display:flex;
   align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(0,0,0,.08);z-index:25;cursor:pointer;}
 #settingsFab:active{transform:scale(.92);}
-.tab-btn{flex:1;border:none;background:transparent;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;color:var(--ink-soft);font-size:0.68rem;font-weight:700;cursor:pointer;}
-.tab-btn .ic{font-size:1.25rem;}
+.tab-btn{flex:1;border:none;background:transparent;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;color:var(--ink-soft);font-size:min(0.68rem, 12px);font-weight:700;cursor:pointer;}
+.tab-btn .ic{font-size:min(1.25rem, 21px);} /* 글자를 키워도 음성입력 버튼을 가리지 않게 크기를 묶어 둡니다 */
 .tab-btn.active{color:var(--primary);}
 .tab-btn.disabled{opacity:.35;pointer-events:none;}
 .banner{background:#FDF1DE;border:1px solid #F0D6A6;color:#7A5417;font-size:0.78rem;padding:10px 12px;border-radius:12px;margin:8px 0;line-height:1.5;}
@@ -223,7 +235,7 @@ body{font-size:calc(16px * var(--font-size-scale));}
   .cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
   .topic-item{padding:16px 18px;}
   body{font-size:calc(16.5px * var(--font-size-scale));}
-  .bigview .big-text{max-width:640px;margin:0 auto;width:100%;}
+  .bigview .big-text{max-width:640px;margin:10px auto;width:100%;}
 }
 
 /* ---- 넓은 화면(태블릿/PC 공통): 배경을 살짝 구분해 중앙의 앱 영역이 도드라지도록만 처리, 레이아웃 구조(하단 탭바)는 모바일과 동일 ---- */
@@ -263,9 +275,9 @@ button:focus-visible, .lang-card:focus-visible, .cat-card:focus-visible,
 /* ---- 가로모드 폰 대응: 하단 탭바가 콘텐츠를 가리지 않도록 ---- */
 @media (max-width:899px) and (orientation:landscape) and (max-height:480px){
   .tabbar{padding:4px 6px calc(4px + env(safe-area-inset-bottom));}
-  .tab-btn{padding:4px 0;font-size:0.62rem;}
+  .tab-btn{padding:4px 0;font-size:min(0.62rem, 11px);}
   .screen{padding-bottom:70px;}
-  #interpDock{padding-bottom:calc(56px + env(safe-area-inset-bottom));}
+  #interpDock{padding-bottom:calc(66px + env(safe-area-inset-bottom));}
 }
 </style>
 </head>
@@ -273,11 +285,11 @@ button:focus-visible, .lang-card:focus-visible, .cat-card:focus-visible,
 <div id="app">
 
   <!-- ================= ROOM PICKER ================= -->
-  <section id="screen-room" class="screen" style="padding-top:8px;">
-    <div class="topbar" style="padding-left:2px;padding-right:2px;">
+  <section id="screen-room" class="screen">
+    <div class="topbar">
       <div>
         <h1>🌿 재활치료실 연수자 가이드</h1>
-        <div class="sub" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">Rehabilitation Center Visitor Guide <span class="ver-pill" id="appVersion">v2.5</span></div>
+        <div class="sub" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">Rehabilitation Center Visitor Guide <span class="ver-pill" id="appVersion">v2.6</span></div>
       </div>
     </div>
     <div class="section-title">지금 계신(또는 안내할) 치료실을 선택해주세요 · Select the room</div>
@@ -285,11 +297,11 @@ button:focus-visible, .lang-card:focus-visible, .cat-card:focus-visible,
   </section>
 
   <!-- ================= LANGUAGE PICKER ================= -->
-  <section id="screen-lang" class="screen hidden" style="padding-top:8px;">
-    <div class="topbar" style="padding-left:2px;padding-right:2px;">
+  <section id="screen-lang" class="screen hidden">
+    <div class="topbar">
       <div>
         <h1>🌿 재활치료실 연수자 가이드</h1>
-        <div class="sub" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">Rehabilitation Center Visitor Guide <span class="ver-pill">v2.5</span></div>
+        <div class="sub" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">Rehabilitation Center Visitor Guide <span class="ver-pill">v2.6</span></div>
       </div>
     </div>
     <div class="back-row" style="padding-top:0;">
@@ -344,7 +356,7 @@ button:focus-visible, .lang-card:focus-visible, .cat-card:focus-visible,
     <div id="transcriptWrap">
       <div class="section-title">대화 기록 · Conversation log</div>
       <p class="privacy-note">환자 개인정보(이름·등록번호 등)는 말하거나 입력하지 마세요.</p>
-      <p class="auto-note" id="autoNote" hidden>동시통역은 말한 소리를 Google Gemini로 보내 통역합니다. 무료 키로 보낸 내용은 Google 제품 개선에 쓰일 수 있으니 상대에게 먼저 알려 주세요. 이 화면을 나가면 마이크가 꺼집니다.</p>
+      <p class="auto-note" id="autoNote" hidden></p>
       <div class="transcript" id="transcript"></div>
     </div>
     <div id="interpDock">
@@ -389,6 +401,7 @@ button:focus-visible, .lang-card:focus-visible, .cat-card:focus-visible,
       </div>
     </div>
     <div id="checklistItems"></div>
+    <button type="button" class="new-visitor" id="newVisitorBtn"><b>새 연수자 시작</b><span>체크, 시간, 대화 기록을 지우고 언어를 다시 고릅니다</span></button>
   </section>
 
   <!-- ================= SETTINGS ================= -->
@@ -396,7 +409,7 @@ button:focus-visible, .lang-card:focus-visible, .cat-card:focus-visible,
     <div class="topbar has-chip">
       <div>
         <h1>⚙️ 설정</h1>
-        <div class="sub" style="display:flex;align-items:center;gap:6px;">Settings <span class="ver-pill">v2.5</span></div>
+        <div class="sub" style="display:flex;align-items:center;gap:6px;">Settings <span class="ver-pill">v2.6</span></div>
       </div>
       <div class="ctx-chips"><div class="room-badge" role="button" tabindex="0" aria-label="치료실 변경" onclick="goTo('room')"></div><div class="lang-chip flag-only" role="button" tabindex="0" aria-label="언어 변경" onclick="goTo('lang')"></div></div>
     </div>
@@ -406,7 +419,7 @@ button:focus-visible, .lang-card:focus-visible, .cat-card:focus-visible,
       <div style="font-size:.75rem;color:var(--ink-soft);line-height:1.45;">병원 메일을 넣으면 MyMemory 무료 한도가 늘어날 수 있습니다. 주소는 이 기기에만 저장되고, 번역 요청에만 붙습니다.</div>
     </div>
     <div class="set-row" id="geminiRow" style="flex-direction:column;align-items:stretch;gap:6px;">
-      <label class="lbl2" for="geminiKey">동시통역용 Gemini 키 (선택)</label>
+      <label class="lbl2" for="geminiKey">통역용 Gemini 키 (선택)</label>
       <input id="geminiKey" type="password" autocomplete="off" placeholder="Gemini API 키 붙여넣기" style="width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);font-family:inherit;font-size:16px;">
       <div style="display:flex;flex-wrap:wrap;gap:8px;">
         <button type="button" class="icon-btn" id="geminiSave">저장하고 확인</button>
@@ -414,7 +427,7 @@ button:focus-visible, .lang-card:focus-visible, .cat-card:focus-visible,
         <button type="button" class="icon-btn" id="geminiRemove" hidden>키 지우기</button>
       </div>
       <div id="geminiStatus" role="status" style="font-size:.78rem;color:#7A5417;line-height:1.45;"></div>
-      <div style="font-size:.75rem;color:var(--ink-soft);line-height:1.45;">통역의 동시통역에만 씁니다. 키는 이 기기에만 저장됩니다. 동시통역을 켜면 말한 소리가 Google로 전송되고, 무료 키로 보낸 내용은 Google 제품 개선에 쓰일 수 있습니다. <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--primary-dark);">Gemini 키 받기</a></div>
+      <div style="font-size:.75rem;color:var(--ink-soft);line-height:1.45;">통역 화면의 세 가지 모드에 모두 씁니다. 키는 이 기기에만 저장됩니다. 키를 넣으면 통역할 때 Google로 내용이 전송됩니다. 동시통역은 말한 소리를, 나머지 두 모드는 글자를 보냅니다. 무료 키로 보낸 내용은 Google 제품 개선에 쓰일 수 있습니다. <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--primary-dark);">Gemini 키 받기</a></div>
     </div>
     <div class="set-row">
       <div class="lbl2">글자 크기 · Text size</div>
@@ -487,7 +500,7 @@ button:focus-visible, .lang-card:focus-visible, .cat-card:focus-visible,
     <div class="release-sheet" role="dialog" aria-modal="true" aria-labelledby="updateTitle" style="max-width:380px;">
       <div style="text-align:center;margin-bottom:12px;">
         <div style="font-size:2rem;">🎉</div>
-        <div id="updateTitle" style="font-size:1.05rem;font-weight:800;color:var(--primary-dark);margin-top:4px;">v2.5 업데이트</div>
+        <div id="updateTitle" style="font-size:1.05rem;font-weight:800;color:var(--primary-dark);margin-top:4px;">v2.6 업데이트</div>
         <div style="font-size:0.82rem;color:var(--ink-soft);line-height:1.55;margin-top:6px;">앱이 업데이트되었어요.<br>주요 변경사항을 확인해보세요.</div>
       </div>
       <ul class="release-list" id="updateLatest" style="margin-bottom:16px;"></ul>
@@ -503,8 +516,18 @@ button:focus-visible, .lang-card:focus-visible, .cat-card:focus-visible,
 /* =========================================================
    1. 언어 정의 · Language definitions
    ========================================================= */
-const APP_VERSION = 'v2.5';
+const APP_VERSION = 'v2.6';
 const CHANGELOG = [
+  {version:'v2.6', date:'2026.12.29', items:[
+    '크게 보기에서 긴 글이 잘리지 않습니다. 글자를 조금 줄이고, 그래도 길면 밀어서 볼 수 있습니다.',
+    '주제 화면 위쪽의 ‹ › 버튼으로 이전·다음 주제를 바로 볼 수 있습니다.',
+    '주제 목록과 주제 화면에도 하단 메뉴가 있어 바로 통역으로 갈 수 있습니다. 뒤로가기를 누르면 보던 주제로 돌아옵니다.',
+    '별표한 주제가 있으면 홈에 ‘즐겨찾기’가 생깁니다.',
+    '체크리스트에 ‘새 연수자 시작’이 생겼습니다. 앞사람의 체크, 시간, 대화 기록을 지웁니다.',
+    '계속 듣는 동안 휴대폰 화면이 꺼지지 않습니다.',
+    '글자를 크게 해도 하단 메뉴가 음성입력 버튼을 가리지 않습니다.',
+    'Gemini 키를 넣으면 단방향 통역의 글자도 Google로 전송된다는 안내를 바로잡았습니다.'
+  ]},
   {version:'v2.5', date:'2026.12.09', items:[
     '홈 화면의 ‘환영합니다’와 치료실 설명 카드를 없앴습니다. 치료실과 언어를 고르면 바로 카테고리가 보입니다.',
     '화면 맨 위를 흰 배너로 바꿔 본문과 구분했습니다. 지금 치료실과 언어(국기와 이름)가 더 크게 보입니다.'
@@ -1841,11 +1864,15 @@ function fallbackResult(text, sourceCode, reason){
   const pack = sourceCode==='en' ? TR_NOTICES.en : TR_NOTICES.other;
   return {text:text, origin:'fallback', reason:reason, notice:pack[reason] || pack.bad};
 }
-function throttleTr(){
+/* wanted가 거짓이 되면(이미 다른 주제로 넘어감) 요청하지 않고 차례를 넘깁니다. */
+function throttleTr(wanted){
   const run = trQueue.then(async ()=>{
+    if(wanted && !wanted()) return false;
     const wait = Math.max(0, TR_GAP_MS - (Date.now()-lastTrAt));
     if(wait) await new Promise(r=>setTimeout(r, wait));
+    if(wanted && !wanted()) return false;
     lastTrAt = Date.now();
+    return true;
   });
   trQueue = run.then(()=>{}, ()=>{});
   return run;
@@ -1918,10 +1945,10 @@ function clearInterpCache(){
 }
 
 /* 직접 번역이 있으면 API를 호출하지 않습니다. 통역 문장은 캐시하지 않습니다. */
-async function fetchMyMemory(text, targetCode, sourceCode){
+async function fetchMyMemory(text, targetCode, sourceCode, wanted){
   if(quotaBlocked) return fallbackResult(text, sourceCode, 'quota');
   try{
-    await throttleTr();
+    if(await throttleTr(wanted)===false) return fallbackResult(text, sourceCode, 'skipped');
     /* 응답이 없으면 8초 뒤 포기하고 '다시 시도'를 보여 줍니다. */
     const ctrl = (typeof AbortController==='function') ? new AbortController() : null;
     let timer = null;
@@ -1957,7 +1984,7 @@ async function translateDetailed(text, targetCode, sourceCode='en', opts){
   const chunks = splitTranslateChunks(text);
   const parts = [];
   for(let i=0;i<chunks.length;i++){
-    const one = await fetchMyMemory(chunks[i], targetCode, sourceCode);
+    const one = await fetchMyMemory(chunks[i], targetCode, sourceCode, opts.wanted);
     if(one.origin==='fallback') return fallbackResult(text, sourceCode, one.reason);
     parts.push(one.text);
   }
@@ -2002,13 +2029,13 @@ function goTo(screen, opts){
   document.querySelectorAll('.screen').forEach(s=>s.classList.add('hidden'));
   const el = document.getElementById('screen-'+screen);
   if(el) el.classList.remove('hidden');
-  const tabbarVisible = !(screen==='topics' || screen==='detail');
-  document.getElementById('tabbar').classList.toggle('hidden', !tabbarVisible);
   document.querySelectorAll('.tab-btn[data-tab]').forEach(b=>b.classList.toggle('active', b.dataset.tab===screen));
   currentScreen = screen;
   updateBackTabState();
   if(el) el.scrollTop = 0;
   if(screen==='interp' || screen==='lang') updateVoiceUI();
+  if(screen==='interp') renderInterpNote();
+  if(screen==='home') renderFavCard();
   if(screen==='settings') renderGeminiRow();
   if(!opts.isBack && !opts.noHist && changed) pushHist();
 }
@@ -2039,6 +2066,7 @@ function restoreHist(s){
   document.getElementById('releaseNotes').classList.toggle('hidden', !s.notes);
   document.getElementById('updateBanner').classList.toggle('hidden', !s.banner);
   goTo(s.screen||'room', {isBack:true, noHist:true});
+  if(s.screen==='detail' && detailShown && detailShown.at!==state.room+'/'+state.lang) refreshDetail();
   updateBackTabState();
 }
 window.addEventListener('popstate', (e)=>{
@@ -2186,10 +2214,37 @@ function categoryTitleEn(cat){
   const hit = lookupManual(cat.title_en, state.lang, 'en');
   return hit || {text:cat.title_en, status:''};
 }
+/* 목록 하나에 들어가는 주제들. 'fav'는 지금 치료실에서 별표한 주제입니다. */
+function favTopics(){
+  const out = [];
+  CATEGORIES.forEach(c=>topicsFor(state.room, c.id).forEach((topic, idx)=>{
+    if(state.favorites.includes(favKey(state.room, c.id, topic))) out.push({catId:c.id, idx:idx, topic:topic});
+  }));
+  return out;
+}
+function listTopics(listId){
+  if(listId==='fav') return favTopics();
+  return topicsFor(state.room, listId).map((topic, idx)=>({catId:listId, idx:idx, topic:topic}));
+}
+/* 별표한 주제가 있을 때만 홈에 카드를 보여 줍니다. */
+function renderFavCard(){
+  const n = favTopics().length;
+  favCard.classList.toggle('hidden', n===0);
+  favCard.querySelector('.cat-desc').textContent = 'Favorites · '+n+'개';
+}
+const favCard = document.createElement('div');
+favCard.className = 'cat-card hidden';
+favCard.innerHTML = `<div class="cat-icon">⭐</div>
+    <div><div class="cat-title">즐겨찾기</div><div class="cat-desc"></div></div>
+    <div class="cat-arrow">›</div>`;
+favCard.onclick = ()=>openCategory('fav');
+armClick(favCard, '즐겨찾기');
+catGrid.appendChild(favCard);
 function renderTopicList(catId){
   state.currentCat = catId;
-  const cat = CATEGORIES.find(c=>c.id===catId);
-  const shown = categoryTitleEn(cat);
+  const isFavList = catId==='fav';
+  const cat = isFavList ? {title_ko:'⭐ 즐겨찾기'} : CATEGORIES.find(c=>c.id===catId);
+  const shown = isFavList ? {text:'Favorites', status:''} : categoryTitleEn(cat);
   const titleEl = document.getElementById('topicCatTitle');
   titleEl.textContent = '';
   titleEl.append(document.createTextNode(`${cat.title_ko} · ${shown.text}`));
@@ -2202,15 +2257,18 @@ function renderTopicList(catId){
   }
   const list = document.getElementById('topicList');
   list.innerHTML = '';
-  const topics = topicsFor(state.room, catId);
-  topics.forEach((t, idx)=>{
-    const key = favKey(state.room, catId, t);
+  const topics = listTopics(catId);
+  if(!topics.length){
+    list.innerHTML = '<div class="banner">이 치료실에서 별표한 주제가 없습니다. 주제 목록에서 ☆를 누르면 여기에 모입니다.</div>';
+  }
+  topics.forEach(({catId:topicCat, idx, topic:t})=>{
+    const key = favKey(state.room, topicCat, t);
     const isFav = state.favorites.includes(key);
     const div = document.createElement('div');
     div.className = 'topic-item';
     div.innerHTML = `<div><div class="topic-title">${escHtml(t.title_ko)}${t.draft?' <span class="draft-tag">초안</span>':''}</div><div style="font-size:.78rem;color:var(--ink-soft);">${escHtml(t.title_en)}</div></div>
       <div class="star ${isFav?'active':''}" data-key="${key}">${isFav?'★':'☆'}</div>`;
-    div.onclick = ()=>openDetail(catId, idx);
+    div.onclick = ()=>openDetail(topicCat, idx, catId);
     armClick(div, t.title_ko);
     div.querySelector('.star').onclick = (e)=>{
       e.stopPropagation();
@@ -2237,16 +2295,35 @@ document.getElementById('detailBackBtn').onclick = ()=>{
 
 /* ---------- Detail view ---------- */
 let detailGen = 0;
-async function openDetail(catId, idx){
+let detailShown = null;
+/* 다른 치료실·언어로 바뀐 뒤 돌아왔을 때: 같은 자리의 주제를 새로 보여 주고, 없으면 목록으로 갑니다. */
+function refreshDetail(){
+  const d = detailShown;
+  const same = d && d.at.split('/')[0]===state.room;
+  if(same) openDetail(d.catId, d.idx, d.listId);
+  else { renderTopicList(state.currentCat); goTo('topics', {isBack:true, noHist:true}); replaceHist(); }
+}
+async function openDetail(catId, idx, listId){
   stopSpeech();
   const gen = ++detailGen;
-  state.currentCat = catId;
-  state.currentTopicIdx = idx;
+  listId = listId || catId;
   const topic = topicsFor(state.room, catId)[idx];
   if(!topic) return;
+  state.currentCat = listId;
+  state.currentTopicIdx = idx;
+  detailShown = {catId:catId, idx:idx, listId:listId, at:state.room+'/'+state.lang};
   const l = langObj(state.lang);
+  const around = listTopics(listId);
+  const here = around.findIndex(x=>x.catId===catId && x.idx===idx);
+  const prev = here>0 ? around[here-1] : null;
+  const next = here>-1 ? around[here+1] : null;
   const body = document.getElementById('detailBody');
   body.innerHTML = `
+    <div class="topic-nav">
+      <button type="button" id="prevTopic" aria-label="이전 주제${prev?' · '+escHtml(prev.topic.title_ko):''}" ${prev?'':'disabled'}>‹</button>
+      <div class="now"><b>${escHtml(topic.title_ko)}</b>${here>-1?`<span>${here+1} / ${around.length}</span>`:''}</div>
+      <button type="button" id="nextTopic" aria-label="다음 주제${next?' · '+escHtml(next.topic.title_ko):''}" ${next?'':'disabled'}>›</button>
+    </div>
     ${topic.draft?'<div class="banner">초안입니다. 대학병원 재활의학과의 일반 내용이라 우리 병원과 다를 수 있습니다.</div>':''}
     <div class="content-card ${l.rtl?'rtl':''}">
       <div class="lbl">${l.flag} ${l.name}<span class="tr-badge" id="targetTrBadge" hidden></span></div>
@@ -2272,10 +2349,13 @@ async function openDetail(catId, idx){
       <p style="color:var(--ink-soft);">${escHtml(topic.ko)}</p>
     </div>
   `;
+  document.getElementById('prevTopic').onclick = ()=>{ if(prev) openDetail(prev.catId, prev.idx, listId); };
+  document.getElementById('nextTopic').onclick = ()=>{ if(next) openDetail(next.catId, next.idx, listId); };
+  if(l.code!=='en') document.getElementById('playEn').onclick = (e)=>speak(topic.en, 'en-US', e.currentTarget);
   goTo('detail');
 
   let tr = {text:topic.en, origin:'original', notice:'', reason:''};
-  if(l.code!=='en') tr = await translateDetailed(topic.en, l.code, 'en');
+  if(l.code!=='en') tr = await translateDetailed(topic.en, l.code, 'en', {wanted:()=>gen===detailGen});
   if(gen!==detailGen) return;
   const targetText = tr.text;
   document.getElementById('targetText').textContent = targetText;
@@ -2286,7 +2366,7 @@ async function openDetail(catId, idx){
     targetNotice.hidden = false;
     targetNotice.textContent = tr.notice;
     targetRetry.hidden = false;
-    targetRetry.onclick = ()=>{ quotaBlocked = false; openDetail(catId, idx); };
+    targetRetry.onclick = ()=>{ quotaBlocked = false; openDetail(catId, idx, listId); };
   }else{
     targetNotice.hidden = true;
     targetRetry.hidden = true;
@@ -2294,9 +2374,6 @@ async function openDetail(catId, idx){
 
   ['playTarget','bigBtn','copyBtn'].forEach(id=>{ document.getElementById(id).disabled = false; });
   document.getElementById('playTarget').onclick = (e)=>speak(targetText, l.tts, e.currentTarget);
-  if(l.code!=='en'){
-    document.getElementById('playEn').onclick = (e)=>speak(topic.en, 'en-US', e.currentTarget);
-  }
   document.getElementById('copyBtn').onclick = ()=>{
     navigator.clipboard && navigator.clipboard.writeText(targetText);
     document.getElementById('copyBtn').textContent = '✅ 복사됨';
@@ -2316,9 +2393,20 @@ function showBigView(line1, line2, rtl, langCode){
   const wasOpen = !bv.classList.contains('hidden');
   bv.classList.toggle('rtl', !!rtl);
   bv.classList.remove('hidden');
+  fitBigView();
   updateBackTabState();
   if(!wasOpen) pushHist();
 }
+function fitBigView(){
+  if(!bigOpen()) return;
+  const box = document.querySelector('#bigview .big-text');
+  for(const fit of [1, .9, .8, .72]){
+    box.style.setProperty('--big-fit', fit);
+    if(box.scrollHeight<=box.clientHeight+1) break;
+  }
+  box.scrollTop = 0;
+}
+window.addEventListener('resize', fitBigView);
 document.getElementById('bigviewClose').onclick = ()=>{
   if(bigOpen() && histDepth>0) history.back();
   else { stopSpeech(); hideBig(); updateBackTabState(); }
@@ -2506,6 +2594,15 @@ renderAutoRead();
 const dirKoBtn = document.getElementById('dirKoToTarget');
 const dirTgBtn = document.getElementById('dirTargetToKo');
 const dirAutoBtn = document.getElementById('dirAuto');
+/* 통역 내용이 Google로 가는 경우를 모드에 맞게 알립니다. */
+function renderInterpNote(){
+  const el = document.getElementById('autoNote');
+  const auto = state.interpDir==='auto';
+  el.hidden = !auto && !geminiKey();
+  el.textContent = (auto ? '동시통역은 말한 소리를 Google Gemini로 보내 통역합니다.' : '통역할 글자를 Google Gemini로 보내 번역합니다.')
+    +' 무료 키로 보낸 내용은 Google 제품 개선에 쓰일 수 있으니 상대에게 먼저 알려 주세요.'
+    +(auto ? ' 이 화면을 나가면 마이크가 꺼집니다.' : '');
+}
 function setInterpDir(dir){
   if(dir===state.interpDir) return;
   stopAuto();
@@ -2519,7 +2616,7 @@ function setInterpDir(dir){
   dirKoBtn.classList.toggle('active', dir==='ko2target');
   dirTgBtn.classList.toggle('active', dir==='target2ko');
   dirAutoBtn.classList.toggle('active', dir==='auto');
-  document.getElementById('autoNote').hidden = dir!=='auto';
+  renderInterpNote();
   renderAutoRead();
   updateVoiceUI();
 }
@@ -2615,6 +2712,16 @@ var onewayOn = false;
 var onewayWaiting = false;
 var onewayGen = 0;
 var onewayQuick = 0;
+var onewayWake = null;
+/* 듣는 동안 화면이 꺼지면 듣기도 멈추므로 화면을 켜 둡니다. */
+async function onewayKeepAwake(gen){
+  try{
+    if(!navigator.wakeLock) return;
+    const lock = await navigator.wakeLock.request('screen');
+    if(!onewayOn || gen!==onewayGen){ lock.release().catch(()=>{}); return; }
+    onewayWake = lock;
+  }catch(e){}
+}
 function onewayUI(){
   if(state.interpDir==='auto') return;
   micBtn.classList.toggle('listening', onewayOn);
@@ -2626,6 +2733,7 @@ function stopOneway(hard){
   onewayOn = false;
   onewayWaiting = false;
   onewayGen++;
+  if(onewayWake){ onewayWake.release().catch(()=>{}); onewayWake = null; }
   if(recognizer){
     if(hard) recognizer.dropped = true;
     try{ hard ? recognizer.abort() : recognizer.stop(); }catch(e){}
@@ -2720,6 +2828,7 @@ micBtn.addEventListener('click', ()=>{
   onewayOn = true;
   onewayQuick = 0;
   onewayListen(++onewayGen);
+  if(onewayOn) onewayKeepAwake(onewayGen);
 });
 
 function showTrFail(notice){
@@ -3539,7 +3648,7 @@ async function saveGeminiKey(key){
   const btn = document.getElementById('geminiSave');
   btn.disabled = true;
   geminiStatus('키를 확인하는 중…');
-  let note = '저장했습니다. 통역 화면에서 동시통역을 쓸 수 있습니다.';
+  let note = '저장했습니다. 통역 화면의 세 가지 모드에 모두 씁니다.';
   let ok = true;
   try{
     await geminiTry(key, {contents:[{role:'user', parts:[{text:'Reply with OK.'}]}], generationConfig:{temperature:0, maxOutputTokens:16}}, 8000, s=>s);
@@ -4026,13 +4135,28 @@ document.getElementById('timerToggle').onclick = ()=>{
   saveTimer();
   renderTimer();
 };
-document.getElementById('timerReset').onclick = ()=>{
+function resetTimer(){
   timerRunning = false;
   timerStart = null;
   timerAccum = 0;
   clearInterval(timerInterval);
   saveTimer();
   renderTimer();
+}
+document.getElementById('timerReset').onclick = resetTimer;
+/* 앞사람의 기록이 다음 연수자에게 보이지 않게 지웁니다. 치료실, 즐겨찾기, 받아 둔 번역은 그대로 둡니다. */
+document.getElementById('newVisitorBtn').onclick = ()=>{
+  if(!confirm('새 연수자를 시작할까요?\n체크 표시, 시간, 통역 대화 기록이 지워집니다.')) return;
+  stopAuto();
+  stopOneway(true);
+  checkedState = [];
+  localStorage.setItem('guide_checks', '[]');
+  renderChecklist();
+  resetTimer();
+  document.getElementById('transcript').innerHTML = '';
+  document.getElementById('typeInput').value = '';
+  showTrFail('');
+  goTo('lang');
 };
 
 /* =========================================================
